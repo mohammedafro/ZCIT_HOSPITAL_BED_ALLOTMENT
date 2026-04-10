@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service Definition for Hospital Bed'
+define service ZCIT_UI_HOSP_BED_68 {
+  expose ZCIT_C_HOSP_BED_68   as HospitalBed;
+  expose ZCIT_I_WARD_VH_68    as WardTypeVH;
+  expose ZCIT_I_BEDSTAT_VH_68 as BedStatusVH;
+  expose ZCIT_I_PATCOND_VH_68 as PatientConditionVH;
+}

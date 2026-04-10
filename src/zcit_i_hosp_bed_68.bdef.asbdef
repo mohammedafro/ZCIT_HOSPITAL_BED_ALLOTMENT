@@ -1,0 +1,38 @@
+managed implementation in class zbp_cit_i_hosp_bed_68 unique;
+strict ( 2 );
+
+define behavior for ZCIT_I_HOSP_BED_68 alias HospitalBed
+persistent table zhospital_bed_68
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  /* PREMIUM FEATURE: Custom Action to discharge a patient */
+  action dischargePatient result [1] $self;
+
+  /* Tell SAP which fields are mandatory when creating a new bed */
+  field ( mandatory : create ) BedId, WardType;
+
+  /* Tell SAP to automatically handle these admin fields (Make them Read-Only) */
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy, LocalLastChangedAt;
+
+  /* MAPPING: Connect the Fiori View fields to the actual Database Table columns */
+  mapping for zhospital_bed_68
+  {
+    BedId              = bed_id;
+    WardType           = ward_type;
+    BedStatus          = bed_status;
+    PatientName        = patient_name;
+    PatientCondition   = patient_condition;
+    AdmissionDate      = admission_date;
+    DischargeDate      = discharge_date;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

@@ -1,0 +1,12 @@
+projection;
+strict ( 2 );
+
+define behavior for ZCIT_C_HOSP_BED_68 alias HospitalBed
+{
+  use create;
+  use update;
+  use delete;
+
+  /* Expose our custom action to the UI */
+  use action dischargePatient;
+}

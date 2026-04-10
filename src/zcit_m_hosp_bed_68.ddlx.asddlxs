@@ -1,0 +1,70 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: { typeName: 'Hospital Bed',
+                typeNamePlural: 'Hospital Beds',
+                title: { type: #STANDARD, value: 'BedId' },
+                description: { type: #STANDARD, value: 'WardType' } } }
+                
+annotate view ZCIT_C_HOSP_BED_68 with
+{
+  @UI.facet: [ { id: 'BedDetails', 
+                 purpose: #STANDARD, 
+                 type: #IDENTIFICATION_REFERENCE, 
+                 label: 'Bed & Patient Details', 
+                 position: 10 } ]
+
+  @UI: { lineItem:       [ { position: 10 } ],
+         identification: [ { position: 10 } ] }
+  BedId;
+
+  @UI: { lineItem:       [ { position: 20 } ],
+         identification: [ { position: 20 } ] }
+  WardType;
+
+  /* PREMIUM FEATURE 1: Status Colors & Discharge Button */
+  @UI: { lineItem:       [ { position: 30, criticality: 'BedStatusCriticality' },
+                           { type: #FOR_ACTION, dataAction: 'dischargePatient', label: 'Discharge Patient', position: 10 } ],
+         identification: [ { position: 30, criticality: 'BedStatusCriticality' },
+                           { type: #FOR_ACTION, dataAction: 'dischargePatient', label: 'Discharge Patient', position: 10 } ] }
+  BedStatus;
+
+  @UI: { lineItem:       [ { position: 40 } ],
+         identification: [ { position: 40 } ] }
+  PatientName;
+
+  /* PREMIUM FEATURE 2: Condition Colors */
+  @UI: { lineItem:       [ { position: 50, criticality: 'ConditionCriticality' } ],
+         identification: [ { position: 50, criticality: 'ConditionCriticality' } ] }
+  PatientCondition;
+
+  @UI: { lineItem:       [ { position: 60 } ],
+         identification: [ { position: 60 } ] }
+  AdmissionDate;
+
+  @UI: { lineItem:       [ { position: 70 } ],
+         identification: [ { position: 70 } ] }
+  DischargeDate;
+
+  /* Hide raw system tracking fields from the business user */
+  @UI.hidden: true
+  BedStatusCriticality;
+  
+  @UI.hidden: true
+  ConditionCriticality;
+  
+  @UI.hidden: true
+  CreatedBy;
+  
+  @UI.hidden: true
+  CreatedAt;
+  
+  @UI.hidden: true
+  LastChangedBy;
+  
+  @UI.hidden: true
+  LastChangedAt;
+  
+  @UI.hidden: true
+  LocalLastChangedAt;
+}
