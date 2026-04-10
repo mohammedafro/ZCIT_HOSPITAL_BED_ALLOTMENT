@@ -1,0 +1,2 @@
+# ZCIT_HOSPITAL_BED_ALLOTMENT
+Hospital Bed Allotment System MANAGED 
